@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#162b45">
+  <title>Evaluación de proyectos | ADN</title>
+  <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <script defer src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script defer src="vendor/pdf-lib.min.js"></script>
+  <script defer src="vendor/sweetalert2/sweetalert2.all.min.js"></script>
+  <script defer src="js/students.js"></script>
+  <script defer src="js/rubric.js"></script>
+  <script defer src="js/pdf.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container-xxl d-flex align-items-center justify-content-between gap-3">
+      <a class="brand" href="#inicio"><span class="brand-mark">ADN</span><span><strong>Evaluación de proyectos</strong><small>ADMINISTRACIÓN DE DATOS EN LA NUBE</small></span></a>
+      <div class="header-status"><span class="status-dot"></span><span id="save-status" role="status">Guardado local</span></div>
+    </div>
+  </header>
+  <main id="inicio" class="container-xxl page-content">
+    <div class="page-heading d-flex flex-wrap align-items-end justify-content-between gap-3">
+      <div><div class="overline">PANEL DOCENTE <span>/</span> PARCIAL 03</div><h1>Evaluación del proyecto</h1><p>Selecciona un grupo, revisa los criterios y registra las calificaciones.</p></div>
+      <div class="heading-badge"><span class="badge-icon">✓</span><span>Rúbrica oficial<br><strong>4 criterios de evaluación</strong></span></div>
+    </div>
+    <div class="row g-4 align-items-start">
+      <div class="col-xl-8">
+        <section class="content-card" id="datos">
+          <div class="card-heading"><span class="step-number">01</span><div><h2>Información del proyecto</h2><p>Identifica al grupo y su trabajo.</p></div></div>
+          <div class="row g-3">
+            <div class="col-md-6"><label class="form-label" for="group">Grupo <span class="required">*</span></label><select class="form-select" id="group"><option value="">Selecciona un grupo</option></select></div>
+            <div class="col-md-6"><label class="form-label" for="date">Fecha de evaluación</label><input class="form-control" id="date" type="date"></div>
+            <div class="col-12"><label class="form-label" for="project">Nombre del proyecto</label><input class="form-control" id="project" placeholder="Nombre del proyecto evaluado" maxlength="200"></div>
+            <div class="col-12"><label class="form-label" for="evaluator">Docente evaluador</label><input class="form-control" id="evaluator" placeholder="Nombre del docente" maxlength="200"></div>
+          </div>
+          <div id="legacy-team-wrap" class="legacy-note d-none"><label class="form-label" for="team">Integrantes de la evaluación anterior</label><textarea class="form-control" id="team" rows="2"></textarea><small>Conservados del archivo anterior. Selecciona un grupo para cargar el listado actual.</small></div>
+        </section>
+        <section class="content-card" id="integrantes">
+          <div class="card-heading"><span class="step-number">02</span><div><h2>Integrantes y notas individuales</h2><p>Cada nota sigue el promedio grupal hasta que la edites.</p></div></div>
+          <div id="student-list" class="student-list"><div class="empty-state">Selecciona un grupo para mostrar sus integrantes.</div></div>
+        </section>
+        <section class="content-card" id="criterios">
+          <div class="card-heading"><span class="step-number">03</span><div><h2>Criterios de evaluación</h2><p>Asigna una nota de 0 a 10 y agrega tus observaciones.</p></div><span class="weight-badge">25 % CADA UNO</span></div>
+          <div id="criteria-list"></div>
+        </section>
+        <section class="content-card" id="cierre">
+          <div class="card-heading"><span class="step-number">04</span><div><h2>Observación general</h2><p>Registra conclusiones y recomendaciones para el equipo.</p></div></div>
+          <label class="visually-hidden" for="general">Observación general</label><textarea class="form-control" id="general" rows="4" placeholder="Escribe tus comentarios finales..."></textarea>
+        </section>
+      </div>
+      <aside class="col-xl-4"><div class="summary-sticky">
+        <section class="summary-card"><div class="summary-head"><div><div class="overline">RESUMEN DE EVALUACIÓN</div><h2>Resultado grupal</h2></div><span class="summary-icon">↗</span></div><div class="score-display"><strong id="final-score">—</strong><span>/ 10</span></div><p id="score-caption">Completa los cuatro criterios para calcular la nota.</p><div class="d-flex justify-content-between progress-label"><span>Progreso de evaluación</span><strong id="progress-text">0 de 4</strong></div><div class="progress" role="progressbar" aria-label="Criterios completados" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0" id="progress"><div class="progress-bar" id="progress-bar"></div></div><div id="summary-lines" class="summary-lines"></div><button type="button" class="btn btn-primary w-100 pdf-button" id="pdf-button" disabled>Generar informe PDF <span>↗</span></button><div class="pdf-note">Incluye las notas individuales y observaciones.</div></section>
+        <section class="tools-card"><h3>Gestionar evaluación</h3><p>Guarda una copia para continuar en otro dispositivo.</p><div class="d-grid gap-2"><button type="button" class="btn btn-outline-secondary" id="export-button">Exportar archivo JSON</button><button type="button" class="btn btn-outline-secondary" id="import-button">Importar archivo JSON</button><input id="import-file" type="file" accept="application/json,.json" hidden></div><button type="button" class="btn btn-outline-danger w-100 mt-3" id="reset-button">Iniciar nueva evaluación</button></section>
+        <p class="storage-note">Los datos se guardan en este navegador. Exporta una copia para conservarlos o trasladarlos.</p>
+      </div></aside>
+    </div>
+    <footer>UNIVERSIDAD POLITÉCNICA DE EL SALVADOR <span>·</span> ADMINISTRACIÓN DE DATOS EN LA NUBE</footer>
+  </main>
+</body>
+</html>
